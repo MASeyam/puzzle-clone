@@ -1,0 +1,785 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+    />
+    <title>بازل | الرئيسية</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://puzzle-ma.replit.app/favicon.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Cairo", "sans-serif"],
+              display: ["Cairo", "sans-serif"],
+            },
+            colors: {
+              background: "hsl(var(--background) / <alpha-value>)",
+              foreground: "hsl(var(--foreground) / <alpha-value>)",
+              card: {
+                DEFAULT: "hsl(var(--card) / <alpha-value>)",
+                foreground: "hsl(var(--card-foreground) / <alpha-value>)",
+              },
+              popover: {
+                DEFAULT: "hsl(var(--popover) / <alpha-value>)",
+                foreground: "hsl(var(--popover-foreground) / <alpha-value>)",
+              },
+              primary: {
+                DEFAULT: "hsl(var(--primary) / <alpha-value>)",
+                foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
+              },
+              secondary: {
+                DEFAULT: "hsl(var(--secondary) / <alpha-value>)",
+                foreground: "hsl(var(--secondary-foreground) / <alpha-value>)",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted) / <alpha-value>)",
+                foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
+              },
+              accent: {
+                DEFAULT: "hsl(var(--accent) / <alpha-value>)",
+                foreground: "hsl(var(--accent-foreground) / <alpha-value>)",
+              },
+              destructive: {
+                DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
+                foreground:
+                  "hsl(var(--destructive-foreground) / <alpha-value>)",
+              },
+              border: "hsl(var(--border) / <alpha-value>)",
+              input: "hsl(var(--input) / <alpha-value>)",
+              ring: "hsl(var(--ring) / <alpha-value>)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --background: 240 15% 3%;
+        --foreground: 0 0% 98%;
+        --primary: 185 100% 50%;
+        --primary-foreground: 240 15% 3%;
+        --card: 240 15% 6%;
+        --card-foreground: 0 0% 98%;
+        --popover: 240 15% 5%;
+        --popover-foreground: 0 0% 98%;
+        --secondary: 270 50% 20%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 240 10% 15%;
+        --muted-foreground: 240 10% 65%;
+        --accent: 300 80% 50%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 80% 55%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 240 15% 15%;
+        --input: 240 15% 12%;
+        --ring: 185 100% 50%;
+        --radius: 0.75rem;
+      }
+      html {
+        direction: rtl;
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: "Cairo", sans-serif;
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% -20%,
+            rgba(0, 255, 255, 0.08),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 100% 50%,
+            rgba(255, 0, 255, 0.05),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 0% 80%,
+            rgba(0, 200, 255, 0.05),
+            transparent
+          );
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Cairo", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .glow-text-primary {
+        text-shadow:
+          0 0 10px hsl(185 100% 50% / 0.8),
+          0 0 30px hsl(185 100% 50% / 0.5),
+          0 0 60px hsl(185 100% 50% / 0.3);
+      }
+      .glow-box {
+        box-shadow:
+          0 0 20px #00eaff4d,
+          0 0 40px #00eaff33,
+          inset 0 0 20px #00eaff0d;
+      }
+      .glow-border {
+        border-color: #00eaff80;
+        box-shadow:
+          0 0 15px #00eaff33,
+          inset 0 0 15px #00eaff0d;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #3ef, #eb47eb);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .ionic-card {
+        background: linear-gradient(135deg, #111117, #0c0c12);
+        border: 1px solid hsl(185 100% 50% / 0.15);
+        box-shadow:
+          0 4px 30px #00eaff1a,
+          inset 0 1px #00eaff1a;
+        transition: all 0.3s ease;
+      }
+      .ionic-card:hover {
+        border-color: #00eaff66;
+        box-shadow:
+          0 8px 40px #00eaff33,
+          inset 0 1px #00eaff26;
+      }
+      .ionic-button {
+        background: linear-gradient(135deg, #00eaff, #0099e6);
+        box-shadow:
+          0 4px 20px #00eaff66,
+          inset 0 1px #66f2ff4d;
+      }
+      .ionic-button:hover {
+        box-shadow:
+          0 6px 30px #00eaff99,
+          inset 0 1px #66f2ff66;
+      }
+      .ionic-input {
+        background: #0d0d12;
+        border: 1px solid hsl(240 15% 20%);
+        transition: all 0.3s ease;
+      }
+      .ionic-input:focus {
+        border-color: #00eaff99;
+        box-shadow:
+          0 0 20px #00eaff33,
+          inset 0 0 10px #00eaff0d;
+      }
+      .line-clamp-2 {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+      .star-row {
+        color: #fbbf24;
+        font-size: 0.75rem;
+        letter-spacing: 0.08rem;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background-color: hsl(var(--background));
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #00eaff4d, #e619e64d);
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body class="font-sans">
+    <div class="min-h-screen flex flex-col" dir="rtl">
+      <header
+        class="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50"
+      >
+        <div
+          class="container mx-auto px-4 h-16 flex items-center justify-between"
+        >
+          <a href="index.html" class="flex items-center gap-2">
+            <span class="text-2xl font-bold gradient-text glow-text-primary"
+              >بازل</span
+            >
+          </a>
+          <nav
+            class="flex items-center gap-4 sm:gap-6 text-sm font-medium flex-wrap"
+          >
+            <a
+              href="index.html"
+              class="transition-colors hover:text-primary flex items-center gap-2 text-primary"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4a1 1 0 0 1-1-1z"
+                />
+              </svg>
+              <span class="hidden sm:inline">الرئيسية</span>
+            </a>
+            <a
+              href="services.html"
+              class="transition-colors hover:text-primary flex items-center gap-2 text-muted-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              <span class="hidden sm:inline">خدماتنا</span>
+            </a>
+            <a
+              href="privacy.html"
+              class="transition-colors hover:text-primary flex items-center gap-2 text-muted-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3s7 2 7 5v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V8c0-3 7-5 7-5z"
+                ></path>
+              </svg>
+              <span class="hidden sm:inline">الخصوصية</span>
+            </a>
+            <a
+              href="login.html#dashboard"
+              class="transition-colors hover:text-primary flex items-center gap-2 text-muted-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="8" height="8" rx="1"></rect>
+                <rect x="13" y="3" width="8" height="5" rx="1"></rect>
+                <rect x="13" y="10" width="8" height="11" rx="1"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="1"></rect>
+              </svg>
+              <span class="hidden sm:inline">لوحة التحكم</span>
+            </a>
+            <a
+              href="login.html#messages"
+              class="transition-colors hover:text-primary flex items-center gap-2 text-muted-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 9h10M7 13h7M5 21l2.5-3H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"
+                ></path>
+              </svg>
+              <span class="hidden sm:inline">الرسائل</span>
+            </a>
+            <a
+              href="login.html#broadcast"
+              class="transition-colors hover:text-primary flex items-center gap-2 text-muted-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 11.5V8a1 1 0 0 1 1-1h3l9-4v18l-9-4H4a1 1 0 0 1-1-1v-3.5"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 17v4"
+                ></path>
+              </svg>
+              <span class="hidden sm:inline">البث</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+          <div
+            class="absolute top-20 right-20 w-96 h-96 rounded-full bg-primary/10 blur-[100px]"
+          ></div>
+          <div
+            class="absolute bottom-20 left-20 w-80 h-80 rounded-full bg-accent/10 blur-[100px]"
+          ></div>
+          <div
+            class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-primary/5 blur-[80px] -translate-x-1/2 -translate-y-1/2"
+          ></div>
+        </div>
+
+        <section
+          class="min-h-[calc(100vh-4rem)] flex items-center py-12 overflow-hidden relative"
+        >
+          <div class="container mx-auto px-4">
+            <div
+              class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-6xl mx-auto"
+            >
+              <div class="order-2 lg:order-1 text-center lg:text-right">
+                <div
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6"
+                >
+                  <span class="text-sm text-primary font-medium"
+                    >وكالة تسويق رقمي متكاملة</span
+                  >
+                </div>
+                <h1
+                  class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-8"
+                >
+                  <span class="text-foreground">حلول تسويقية</span>
+                  <span class="block gradient-text mt-3 glow-text-primary"
+                    >متكاملة لنجاحك</span
+                  >
+                </h1>
+                <p
+                  class="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed"
+                >
+                  نجمع بين الإبداع والتقنية لنقدم لك خدمات تسويقية احترافية
+                  ترتقي بأعمالك إلى مستوى جديد.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                  <div class="flex items-center gap-2 text-muted-foreground">
+                    <span>✓ تصميم احترافي</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-muted-foreground">
+                    <span>✓ نتائج مضمونة</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-muted-foreground">
+                    <span>✓ دعم متواصل</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-muted-foreground">
+                    <span>✓ أسعار منافسة</span>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap justify-center lg:justify-start gap-8 pt-6 border-t border-primary/20"
+                >
+                  <div class="text-center">
+                    <div
+                      class="text-3xl font-bold text-primary glow-text-primary"
+                    >
+                      +500
+                    </div>
+                    <div class="text-sm text-muted-foreground">عميل</div>
+                  </div>
+                  <div class="text-center">
+                    <div
+                      class="text-3xl font-bold text-primary glow-text-primary"
+                    >
+                      +1000
+                    </div>
+                    <div class="text-sm text-muted-foreground">مشروع</div>
+                  </div>
+                  <div class="text-center">
+                    <div
+                      class="text-3xl font-bold text-primary glow-text-primary"
+                    >
+                      +5
+                    </div>
+                    <div class="text-sm text-muted-foreground">سنوات خبرة</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="order-1 lg:order-2 space-y-6">
+                <div class="ionic-card rounded-2xl overflow-hidden">
+                  <video
+                    src="https://puzzle-ma.replit.app/assets/v14044g50000d3j4n0nog65ps3b62gv0_2_1771675582908-CK-noncf.MP4"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    class="w-full aspect-[9/16] max-h-[400px] object-cover bg-black"
+                  ></video>
+                </div>
+
+                <div class="ionic-card rounded-2xl p-6 sm:p-8">
+                  <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold mb-2 gradient-text">
+                      سجل اهتمامك الآن
+                    </h2>
+                    <p class="text-muted-foreground text-sm">
+                      وسنتواصل معك في أقرب وقت
+                    </p>
+                  </div>
+                  <form class="space-y-4" action="#">
+                    <input
+                      type="text"
+                      class="ionic-input w-full rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:outline-none text-right"
+                      placeholder="الاسم الكريم"
+                    />
+                    <input
+                      type="tel"
+                      dir="ltr"
+                      class="ionic-input w-full rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:outline-none text-right"
+                      placeholder="رقم الجوال (مثال: 0552025280)"
+                    />
+                    <input
+                      type="text"
+                      class="ionic-input w-full rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:outline-none text-right"
+                      placeholder="اسم النشاط التجاري"
+                    />
+                    <input
+                      type="number"
+                      class="ionic-input w-full rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:outline-none text-right"
+                      placeholder="الميزانية الشهرية (ريال)"
+                    />
+                    <select
+                      class="ionic-input w-full rounded-xl px-4 py-3.5 text-foreground focus:outline-none appearance-none cursor-pointer"
+                    >
+                      <option class="bg-card text-foreground">
+                        التسويق الإلكتروني المتكامل
+                      </option>
+                      <option class="bg-card text-foreground">
+                        التصوير والإنتاج السينمائي
+                      </option>
+                      <option class="bg-card text-foreground">
+                        أتمتة المهام باستخدام n8n
+                      </option>
+                      <option class="bg-card text-foreground">
+                        برمجة المواقع والتطبيقات
+                      </option>
+                    </select>
+                    <div class="flex items-start gap-3 py-2">
+                      <input
+                        id="optIn"
+                        type="checkbox"
+                        class="mt-1 h-5 w-5 rounded border-primary/50 accent-primary cursor-pointer shrink-0"
+                      />
+                      <label
+                        for="optIn"
+                        class="text-sm text-muted-foreground cursor-pointer leading-relaxed"
+                      >
+                        أوافق على استلام رسائل واتساب من شركة بازل للتسويق بخصوص
+                        الخدمات والعروض
+                      </label>
+                    </div>
+                    <button
+                      type="button"
+                      class="ionic-button w-full flex items-center justify-center gap-2 text-background font-semibold py-4 rounded-xl transition-all"
+                    >
+                      سجّل معلوماتي وانتقل إلى واتساب
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="py-20 border-t border-primary/10 overflow-hidden relative"
+          id="services"
+        >
+          <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+              <h2 class="text-3xl sm:text-4xl font-bold mb-4 gradient-text">
+                خدماتنا
+              </h2>
+              <p class="text-muted-foreground max-w-xl mx-auto">
+                نقدم مجموعة متكاملة من الخدمات لتلبية جميع احتياجاتك
+              </p>
+            </div>
+
+            <div
+              class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
+            >
+              <article
+                class="ionic-card rounded-xl overflow-hidden cursor-pointer transition-all group"
+              >
+                <div class="relative h-44 overflow-hidden">
+                  <img
+                    src="https://puzzle-ma.replit.app/images/service-ads.png"
+                    alt="إدارة الحملات الإعلانية"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                  ></div>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-base mb-1.5 text-foreground">
+                    إدارة الحملات الإعلانية
+                  </h3>
+                  <p
+                    class="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2"
+                  >
+                    إدارة وتحسين حملاتك الإعلانية على جميع المنصات لتحقيق أفضل
+                    عائد
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <div class="star-row">★★★★★</div>
+                    <span class="text-xs text-muted-foreground">40</span>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="ionic-card rounded-xl overflow-hidden cursor-pointer transition-all group"
+              >
+                <div class="relative h-44 overflow-hidden">
+                  <img
+                    src="https://puzzle-ma.replit.app/images/service-production.png"
+                    alt="التصوير والإنتاج"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                  ></div>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-base mb-1.5 text-foreground">
+                    التصوير والإنتاج
+                  </h3>
+                  <p
+                    class="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2"
+                  >
+                    إنتاج محتوى مرئي احترافي يعكس هوية علامتك التجارية
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <div class="star-row">★★★★★</div>
+                    <span class="text-xs text-muted-foreground">35</span>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="ionic-card rounded-xl overflow-hidden cursor-pointer transition-all group"
+              >
+                <div class="relative h-44 overflow-hidden">
+                  <img
+                    src="https://puzzle-ma.replit.app/images/service-dev.png"
+                    alt="برمجة المواقع والتطبيقات"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                  ></div>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-base mb-1.5 text-foreground">
+                    برمجة المواقع والتطبيقات
+                  </h3>
+                  <p
+                    class="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2"
+                  >
+                    تصميم وبرمجة مواقع وتطبيقات عصرية بأحدث التقنيات
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <div class="star-row">★★★★★</div>
+                    <span class="text-xs text-muted-foreground">30</span>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="ionic-card rounded-xl overflow-hidden cursor-pointer transition-all group"
+              >
+                <div class="relative h-44 overflow-hidden">
+                  <img
+                    src="https://puzzle-ma.replit.app/images/service-design.png"
+                    alt="التصميم الجرافيكي"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                  ></div>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-base mb-1.5 text-foreground">
+                    التصميم الجرافيكي
+                  </h3>
+                  <p
+                    class="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2"
+                  >
+                    تصاميم إبداعية تجذب الأنظار وتعزز هويتك البصرية
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <div class="star-row">★★★★★</div>
+                    <span class="text-xs text-muted-foreground">50</span>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="ionic-card rounded-xl overflow-hidden cursor-pointer transition-all group"
+              >
+                <div class="relative h-44 overflow-hidden">
+                  <img
+                    src="https://puzzle-ma.replit.app/images/service-automation.png"
+                    alt="أتمتة المهام"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                  ></div>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-base mb-1.5 text-foreground">
+                    أتمتة المهام
+                  </h3>
+                  <p
+                    class="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2"
+                  >
+                    أتمتة العمليات التجارية لتوفير الوقت وزيادة الكفاءة
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <div class="star-row">★★★★★</div>
+                    <span class="text-xs text-muted-foreground">15</span>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="ionic-card rounded-xl overflow-hidden cursor-pointer transition-all group"
+              >
+                <div class="relative h-44 overflow-hidden">
+                  <img
+                    src="https://puzzle-ma.replit.app/images/service-influencer.png"
+                    alt="التسويق بالمؤثرين"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                  ></div>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-base mb-1.5 text-foreground">
+                    التسويق بالمؤثرين
+                  </h3>
+                  <p
+                    class="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2"
+                  >
+                    حملات تسويقية فعالة عبر المؤثرين للوصول لجمهورك المستهدف
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <div class="star-row">★★★★★</div>
+                    <span class="text-xs text-muted-foreground">25</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="py-20 border-t border-primary/10 overflow-hidden relative"
+        >
+          <div class="container mx-auto px-4">
+            <div
+              class="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto"
+            >
+              <div class="flex justify-center">
+                <div class="relative">
+                  <div
+                    class="w-56 h-72 sm:w-72 sm:h-96 rounded-2xl overflow-hidden glow-border"
+                  >
+                    <img
+                      src="https://3nakiib.com/theme/images/user.png"
+                      alt="ريان العتيبي"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div
+                    class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/30 rounded-full blur-[60px]"
+                  ></div>
+                  <div
+                    class="absolute -top-4 -right-4 w-24 h-24 bg-accent/30 rounded-full blur-[50px]"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <h2 class="text-3xl font-bold mb-2 gradient-text">
+                  ريان العتيبي
+                </h2>
+                <p class="text-primary font-semibold mb-6 glow-text-primary">
+                  المدير التنفيذي لشركة بازل
+                </p>
+                <p class="text-muted-foreground leading-relaxed mb-4">
+                  نجمع بين الفن والتكنولوجيا لخلق تجارب فريدة. نفهم أن كل مشروع
+                  هو قطعة فنية مميزة، وكل فكرة تحتاج لمسة سحرية لتبرز.
+                </p>
+                <p class="text-muted-foreground leading-relaxed">
+                  نحن لا نقدم مجرد خدمات، بل نخلق تجارب تتجاوز توقعاتكم. نحن
+                  شريككم في رحلتكم الرقمية.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-border/40 py-6">
+        <div
+          class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground"
+        >
+          <p>© 2025 بازل للتسويق الإلكتروني. جميع الحقوق محفوظة.</p>
+          <nav class="flex items-center gap-4">
+            <a href="services.html" class="hover:text-primary transition-colors"
+              >خدماتنا</a
+            >
+            <a href="privacy.html" class="hover:text-primary transition-colors"
+              >سياسة الخصوصية</a
+            >
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
